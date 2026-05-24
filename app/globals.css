@@ -1,26 +1,82 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fffbf5;
+  --card: #ffffff;
+  --rose: #f4436c;
+  --peach: #ff8c69;
+  --gold: #f5c518;
+  --mint: #3ecfb2;
+  --lavender: #a78bfa;
+  --dark: #1e1014;
+  --muted: #7c6570;
+  --border: #f0e6ea;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-rose: var(--rose);
+  --color-peach: var(--peach);
+  --color-gold: var(--gold);
+  --color-mint: var(--mint);
+  --color-lavender: var(--lavender);
+  --color-dark: var(--dark);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-display: var(--font-fraunces), Fraunces, serif;
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-hand: var(--font-caveat), Caveat, cursive;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--dark);
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Ccircle fill='%23F4436C' fill-opacity='0.06' cx='10' cy='10' r='3'/%3E%3Ccircle fill='%23F5C518' fill-opacity='0.08' cx='40' cy='20' r='2'/%3E%3Ccircle fill='%233ECFB2' fill-opacity='0.06' cx='25' cy='45' r='4'/%3E%3Ccircle fill='%23A78BFA' fill-opacity='0.07' cx='52' cy='50' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 67, 108, 0.3);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(244, 67, 108, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 67, 108, 0);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.wiggle {
+  animation: wiggle 2s ease-in-out infinite;
 }
